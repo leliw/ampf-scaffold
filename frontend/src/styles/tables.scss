@@ -30,3 +30,29 @@ table {
         background-color: rgba(0, 0, 0, 0.04);
     }
 }
+
+
+// table-width-sm	40rem (~640 px)	    2–3 small columns
+// table-width-md	56rem (~896 px)	    3–5 columns
+// table-width-lg	72rem (~1152 px)    5–7 columns
+
+.table-width-sm,
+.table-width-md,
+.table-width-lg {
+    width: 100%;
+    margin-inline: auto;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.table-width-sm {
+    max-width: 40rem;
+}
+
+.table-width-md {
+    max-width: 56rem;
+}
+
+.table-width-lg {
+    max-width: 72rem;
+}

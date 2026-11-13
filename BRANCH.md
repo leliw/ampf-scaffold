@@ -78,7 +78,7 @@ Add table definition and endpoint.
 
 ### Install mustache
 
-This library parse temmplates received from backend.
+This library parses templates received from backend.
 
 ```bash
 npm install mustache
@@ -129,4 +129,58 @@ npm install -D @types/mustache
 +    },
 +
  ];
+```
+
+### Extra styles
+
+#### [frontend/src/styles/tables.scss](frontend/src/styles/tables.scss)
+
+Styles which can be set for tables.
+
+```diff
++// table-width-sm      40rem (~640 px)     2–3 small columns
++// table-width-md      56rem (~896 px)     3–5 columns
++// table-width-lg      72rem (~1152 px)    5–7 columns
++
++.table-width-sm,
++.table-width-md,
++.table-width-lg {
++    width: 100%;
++    margin-inline: auto;
++    min-width: 0;
++    box-sizing: border-box;
++}
++
++.table-width-sm {
++    max-width: 40rem;
++}
++
++.table-width-md {
++    max-width: 56rem;
++}
++
++.table-width-lg {
++    max-width: 72rem;
++}
+```
+
+#### [frontend/src/styles/layouts.scss](frontend/src/styles/layouts.scss)
+
+Proper table height when it is inside the main-layout.
+
+```diff
+.full-screen-container {
+    height: calc(100dvh - env(safe-area-inset-bottom));
+     margin: 0px;
+     display: flex;
+     flex-direction: column;
++
++    .full-screen-container {
++        height: 100%;
++        width: 100%;
++        box-sizing: border-box;
++    }
+ }
+ 
+ .main-content {
 ```

@@ -3,6 +3,12 @@
     margin: 0px;
     display: flex;
     flex-direction: column;
+
+    .full-screen-container {
+        height: 100%;
+        width: 100%;
+        box-sizing: border-box;
+    }
 }
 
 .main-content {
@@ -10,7 +16,6 @@
     position: relative;
     overflow: auto;
     -webkit-overflow-scrolling: touch;
-
 }
 
 .main-content.no-overflow {
