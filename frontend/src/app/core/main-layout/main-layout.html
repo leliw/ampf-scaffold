@@ -1,6 +1,8 @@
 <div class="full-screen-container">
     <div class="main-content">
-        <router-outlet/>
+        <router-outlet #outlet="outlet" />
     </div>
+    @if (!outlet.isActivated || outlet.activatedRouteData['showNavigation'] !== false) {
     <app-navigation-bar />
+    }
 </div>
