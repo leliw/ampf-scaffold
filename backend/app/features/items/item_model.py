@@ -1,8 +1,8 @@
 from datetime import UTC, datetime
-from typing import ClassVar
+from typing import Annotated, ClassVar
 from uuid import UUID, uuid4
 
-from ampf.dynamic_cruds import TableConfig
+from ampf.dynamic_cruds import FormFieldConfig, TableConfig
 from ampf.dynamic_cruds.dynamic_form_model import FormConfig
 from pydantic import BaseModel, Field
 
@@ -25,8 +25,8 @@ class ItemHeader(BaseModel):
 class ItemCreate(BaseModel):
     __form_config__: ClassVar[FormConfig] = FormConfig(record_label="Item 2", record_title_template="{{title}}")
 
-    title: str
-    content: str
+    title: str = Field(title="Title")
+    content: Annotated[str, Field("", title="Item content"), FormFieldConfig(type="textarea")]
 
 
 class ItemUpdate(ItemCreate):
