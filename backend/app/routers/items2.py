@@ -11,8 +11,11 @@ ITEM_PATH = "/{item_id}"
 
 
 @router.get("/definition/table", response_model_exclude_none=True)
-def get_definition_table() -> TableDefinition:
-    return TableDefinition.from_pydantic_model(ItemHeader, title="Items2", actions=[])
+def get_definition_table(dc: DependencyContainerDep) -> TableDefinition:
+    from features.items.item_service import ItemService
+
+    service = dc.get(ItemService)
+    return service.get_table_definition()
 
 
 @router.post("")

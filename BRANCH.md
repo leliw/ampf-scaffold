@@ -1,15 +1,33 @@
 # CRUD Dynamic Table
 
  A simple frontend table dynamically generated from a Pydantic model definition.
+ The changes below are relative to `crud-base` branch.
 
 ## Backend
 
 #### [backend/app/features/items/item_model.py](backend/app/features/items/item_model.py)
 
-Add title to fields.
+Add `TableConfig` and title to fields.
 
 ```diff
+ from datetime import UTC, datetime
++from typing import ClassVar
+ from uuid import UUID, uuid4
+ 
++from ampf.dynamic_cruds import TableConfig
+ from pydantic import BaseModel, Field
+ 
+ 
  class ItemHeader(BaseModel):
++    __table_config__: ClassVar[TableConfig] = TableConfig(
++        title="Items 2",
++        css_class="table-width-sm",
++        hidden_columns=("id",),
++        record_label="Item",
++        record_title_template="{{title}}",
++        actions=[],
++    )
++
      id: UUID = Field(default_factory=uuid4)
 -    title: str
 -    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
@@ -17,7 +35,30 @@ Add title to fields.
 +    title: str = Field(title="Title")
 +    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC), title="Created at")
 +    updated_at: datetime = Field(default_factory=lambda: datetime.now(UTC), title="Updated at")
+ 
+ 
+ class ItemCreate(BaseModel):
+ ```
 
+#### [backend/app/features/items/item_service.py](backend/app/features/items/item_service.py)
+
+```diff
+ import logging
+ 
+ from ampf.base import BaseAsyncCollectionStorage
+-from ampf.cruds import CRUDService
+ from ampf.dependency import DependencyRegistry
++from ampf.dynamic_cruds.dynamic_crud_service import DynamicCRUDService
+ from features.items.item_model import Item, ItemCreate, ItemHeader, ItemUpdate
+ 
+ _log = logging.getLogger(__name__)
+ 
+ 
+ @DependencyRegistry.register_class
+-class ItemService(CRUDService):
++class ItemService(DynamicCRUDService):
+     def __init__(self, storage: BaseAsyncCollectionStorage[Item]) -> None:
+         super().__init__(storage, Item, ItemHeader, ItemCreate, ItemUpdate)
 ```
 
 #### [backend/app/routers/items2.py](backend/app/routers/items2.py)
@@ -26,20 +67,12 @@ Add table definition and endpoint.
 
 ```diff
 +@router.get("/definition/table", response_model_exclude_none=True)
-+def get_definition_table() -> TableDefinition:
-+    return TableDefinition(
-+        actions=[],
-+        columns=[ColumnDefinition.from_field_info(k, m) for k, m in ItemHeader.model_fields.items()],
-+    )
-
-@router.get("", response_model=list[ItemHeader])
-async def get_headers(dc: DependencyContainerDep) -> JsonStreamingResponse:
-    from features.items.item_service import ItemService
-
-    service = dc.get(ItemService)
-    return JsonStreamingResponse(service.get_headers())
++def get_definition_table(dc: DependencyContainerDep) -> TableDefinition:
++    from features.items.item_service import ItemService
++
++    service = dc.get(ItemService)
++    return service.get_table_definition()
 ```
-
 
 ## Frontend
 
@@ -48,7 +81,6 @@ async def get_headers(dc: DependencyContainerDep) -> JsonStreamingResponse:
 - [frontend/src/app/shared/dynamic-table-client-side/dynamic-table-client-side.html](frontend/src/app/shared/dynamic-table-client-side/dynamic-table-client-side.html)
 - [frontend/src/app/core/main-layout/main-layout.ts](frontend/src/app/core/main-layout/main-layout.ts)
 - [frontend/src/app/core/main-layout/main-layout.html](frontend/src/app/core/main-layout/main-layout.html)
-
 
 #### frontend/src/app/app.routes.ts
 
