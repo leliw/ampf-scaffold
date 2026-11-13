@@ -16,6 +16,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatTableDataSourceClientSide } from '../mat-table-data-source-client-side';
 import { SimpleDialogComponent } from '../simple-dialog.component';
 import { ColumnDefinition, TableDefinitionService } from './table-definition.service';
+import Mustache from 'mustache';
 
 @Component({
     selector: 'app-dynamic-table-client-side',
@@ -51,9 +52,10 @@ export class DynamicTableClientSide {
     readonly sort = viewChild(MatSort);
 
 
-    definition_resource = this.definitionService.getResource(this.crudName);
-    columns = computed(() => this.definition_resource.value()?.columns ?? []);
-    actions = computed(() => this.definition_resource.value()?.actions ?? []);
+    definitionResource = this.definitionService.getResource(this.crudName);
+    definition = computed(() => this.definitionResource.hasValue() ? this.definitionResource.value() : undefined);
+    columns = computed(() => this.definition()?.columns ?? []);
+    actions = computed(() => this.definition()?.actions ?? []);
     displayedColumns = computed(() => {
         const columns = this.columns() ?? [];
         const actions = this.actions() ?? [];
@@ -97,16 +99,24 @@ export class DynamicTableClientSide {
     viewRow(row: any): void {
         this.router.navigate([row.id, 'view'], { relativeTo: this.route });
     }
+
     editRow(row: any): void {
         this.router.navigate([row.id, 'edit'], { relativeTo: this.route });
     }
 
     deleteRow(row: any): void {
+        const definition = this.definition();
+        const recordLabel = definition?.record_label ?? 'item';
+        let recordTitle = row.title ?? row.name ?? row.id ?? Object.values(row)[0];
+        const template = definition?.record_title_template;
+        if (template) {
+            recordTitle = Mustache.render(template, row);
+        }
         this.dialog
             .open(SimpleDialogComponent, {
                 data: {
-                    title: 'Delete item',
-                    message: `Are you sure you want to delete item "<b>${row.title}</b>"?`,
+                    title: `Delete ${recordLabel}`,
+                    message: `Are you sure you want to delete ${recordLabel}: "<b>${recordTitle}</b>"?`,
                     confirm: true
                 }
             })
@@ -116,10 +126,10 @@ export class DynamicTableClientSide {
                         next: () => {
                             this.dataSource.data = this.dataSource.data.filter(item => item.id !== row.id);
                             this.table()?.renderRows();
-                            this.snackbar.open(`Item "${row.title}" deleted successfully`, 'Close', { duration: 1500 });
+                            this.snackbar.open(`${recordLabel}: "${recordTitle}" deleted successfully`, 'Close', { duration: 1500 });
                         },
                         error: (error) => {
-                            this.snackbar.open(`Error deleting item "${row.title}": ${error.message}`, 'Close', { duration: 3000 });
+                            this.snackbar.open(`Error deleting ${recordLabel}: "${recordTitle}": ${error.message}`, 'Close', { duration: 3000 });
                         }
                     });
                 }

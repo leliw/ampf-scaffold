@@ -1,4 +1,4 @@
-<div class="full-screen-container">
+<div class="full-screen-container" [class]="definition()?.css_class">
     <div class="table-filter">
         <mat-form-field>
             <mat-label>Filter</mat-label>
@@ -12,7 +12,7 @@
             <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
         </div>
         }
-        @if (definition_resource.hasValue()) {
+        @if (definitionResource.hasValue()) {
         <div class="overflow">
             <table mat-table [dataSource]="dataSource" matSort>
 
@@ -33,7 +33,8 @@
                         {{ getCellValue(row, column) | date:'medium' }}
                         } @else if (column.type === "url") {
                         @if ( getCellValue(row, column)) {
-                        <a [href]="getCellValue(row, column)" target="_blank" rel="noopener noreferrer" mat-icon-button color="primary" matTooltip="Open source" (click)="$event.stopPropagation()">
+                        <a [href]="getCellValue(row, column)" target="_blank" rel="noopener noreferrer" mat-icon-button
+                            color="primary" matTooltip="Open source" (click)="$event.stopPropagation()">
                             <mat-icon>open_in_new</mat-icon>
                         </a>
                         } @else {
@@ -49,32 +50,39 @@
                 <ng-container matColumnDef="actions">
                     <th mat-header-cell *matHeaderCellDef></th>
                     <td mat-cell *matCellDef="let row">
-                        @if (actions().includes('view')) {
-                        <button mat-icon-button color="primary" (click)="viewRow(row); $event.stopPropagation()" matTooltip="View">
+                        @for(action of actions(); track action) {
+                        @if (action === 'view') {
+                        <button mat-icon-button color="primary" (click)="viewRow(row); $event.stopPropagation()"
+                            matTooltip="View">
                             <mat-icon>preview</mat-icon>
                         </button>
-                        }
-                        @if (actions().includes('edit')) {
-                        <button mat-icon-button color="primary" (click)="editRow(row); $event.stopPropagation()" matTooltip="Edit">
+                        } @else if (action === 'edit') {
+                        <button mat-icon-button color="primary" (click)="editRow(row); $event.stopPropagation()"
+                            matTooltip="Edit">
                             <mat-icon>edit</mat-icon>
                         </button>
-                        }
-                        @if (actions().includes('delete')) {
-                        <button mat-icon-button color="warn" (click)="deleteRow(row); $event.stopPropagation()" matTooltip="Delete">
+                        } @else if (action === 'delete') {
+                        <button mat-icon-button color="warn" (click)="deleteRow(row); $event.stopPropagation()"
+                            matTooltip="Delete">
                             <mat-icon>delete</mat-icon>
                         </button>
+                        } @else if (action !== 'add') {
+                        <button type="button" matButton [routerLink]="[row.id, action]"
+                            (click)="$event.stopPropagation()">{{action}}</button>
+                        }
                         }
                     </td>
                 </ng-container>
 
                 <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns()" (click)="onClickRow(row)" class="clickable">
+                <tr mat-row *matRowDef="let row; columns: displayedColumns()" (click)="onClickRow(row)"
+                    class="clickable">
                 </tr>
             </table>
-            <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+            <mat-paginator [pageSizeOptions]="[10, 15, 20]" showFirstLastButtons></mat-paginator>
         </div>
         @if (actions().includes('add')) {
-        <button mat-fab color="primary" [routerLink]="['__NEW__']">
+        <button mat-fab color="primary" [routerLink]="['new']">
             <mat-icon>add</mat-icon>
         </button>
         }

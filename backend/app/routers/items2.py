@@ -11,12 +11,18 @@ ITEM_PATH = "/{item_id}"
 
 
 @router.get("/definitions/table", response_model_exclude_none=True)
-def get_definition_table() -> TableDefinition:
-    return TableDefinition.from_pydantic_model(ItemHeader, title="Items2", actions=[])
+def get_definition_table(dc: DependencyContainerDep) -> TableDefinition:
+    from features.items.item_service import ItemService
+
+    service = dc.get(ItemService)
+    return service.get_table_definition()
 
 @router.get("/definitions/form", response_model_exclude_none=True)
-def get_definition_form() -> FormDefinition:
-    return FormDefinition.from_pydantic_model(ItemHeader, title="Items2")
+def get_definition_form(dc: DependencyContainerDep) -> FormDefinition:
+    from features.items.item_service import ItemService
+
+    service = dc.get(ItemService)
+    return service.get_form_definition()
 
 
 @router.post("")

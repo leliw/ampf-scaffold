@@ -12,7 +12,12 @@ export interface ColumnDefinition {
 }
 
 export interface TableDefinition {
+    title?: string | null;
+    css_class?: string | null;
+    icon?: string | null;
     actions: string[];
+    record_label?: string | null;
+    record_title_template?: string | null;
     columns: ColumnDefinition[];
 }
 
@@ -22,10 +27,12 @@ export class TableDefinitionService {
     private readonly endpoint = '/api';
 
     get(name: string): Observable<TableDefinition> {
-        return this.http.get<TableDefinition>(`${this.endpoint}/${encodeURIComponent(name)}/definition/table`);
+        return this.http.get<TableDefinition>(`${this.endpoint}/${encodeURIComponent(name)}/definitions/table`);
     }
 
     getResource(name: Signal<string>): HttpResourceRef<TableDefinition | undefined> {
-        return httpResource<TableDefinition>(() => `${this.endpoint}/${encodeURIComponent(name())}/definition/table`);
+        return httpResource<TableDefinition>(() => {
+            return `${this.endpoint}/${encodeURIComponent(name())}/definitions/table`;
+        });
     }
 }
