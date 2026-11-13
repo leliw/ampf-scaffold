@@ -10,7 +10,7 @@ router = APIRouter(tags=["Items 2"])
 ITEM_PATH = "/{item_id}"
 
 
-@router.get("/definition/table", response_model_exclude_none=True)
+@router.get("/definitions/table", response_model_exclude_none=True)
 def get_definition_table(dc: DependencyContainerDep) -> TableDefinition:
     from features.items.item_service import ItemService
 

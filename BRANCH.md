@@ -66,7 +66,7 @@ Add `TableConfig` and title to fields.
 Add table definition and endpoint.
 
 ```diff
-+@router.get("/definition/table", response_model_exclude_none=True)
++@router.get("/definitions/table", response_model_exclude_none=True)
 +def get_definition_table(dc: DependencyContainerDep) -> TableDefinition:
 +    from features.items.item_service import ItemService
 +
