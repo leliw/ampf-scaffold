@@ -1,0 +1,24 @@
+<div class="centered-form">
+    <form [formGroup]="formRecord()" (submit)="submit($event)">
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>{{ title() }}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div class="container">
+                    <app-dynamic-form-record [class]="definition()?.css_class" [fieldDefinitions]="definition()?.fields" [formRecord]="formRecord()" />
+                </div>
+            </mat-card-content>
+            <mat-card-actions>
+                <button type="button" matButton (click)="cancel()" [disabled]="isBusy()">Cancel</button>
+                <button type="submit" matButton="filled" [disabled]="!canSubmit()">
+                    @if (isBusy()) {
+                    <mat-spinner diameter="20"></mat-spinner>
+                    } @else {
+                    {{ isCreateMode() ? 'Create' : 'Save' }}
+                    }
+                </button>
+            </mat-card-actions>
+        </mat-card>
+    </form>
+</div>
