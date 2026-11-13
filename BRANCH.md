@@ -76,6 +76,17 @@ Add table definition and endpoint.
 
 ## Frontend
 
+### Install mustache
+
+This library parse temmplates received from backend.
+
+```bash
+npm install mustache
+npm install -D @types/mustache
+```
+
+### Add service & component
+
 - [frontend/src/app/shared/dynamic-table-client-side/table-definition.service.ts](frontend/src/app/shared/dynamic-table-client-side/table-definition.service.ts)
 - [frontend/src/app/shared/dynamic-table-client-side/dynamic-table-client-side.ts](frontend/src/app/shared/dynamic-table-client-side/dynamic-table-client-side.ts)
 - [frontend/src/app/shared/dynamic-table-client-side/dynamic-table-client-side.html](frontend/src/app/shared/dynamic-table-client-side/dynamic-table-client-side.html)
