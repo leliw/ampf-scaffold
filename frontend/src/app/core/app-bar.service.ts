@@ -46,7 +46,7 @@ export class AppBarService {
 
     private update(): void {
         const route = this.findActiveRoute(this.route.snapshot);
-        const config = route.data['toolbar'] as AppBarRouteConfig | undefined;
+        const config = route.data['appBar'] as AppBarRouteConfig | undefined;
         const params = this.getRouteParams(route);
 
         const backUrl = config?.backUrl
@@ -65,7 +65,7 @@ export class AppBarService {
         return template.replace(/:([a-zA-Z0-9_]+)/g, (_match, name: string) => {
             const value = params[name];
             if (value == null) {
-                throw new Error(`Brak parametru trasy "${name}" dla szablonu "${template}"`);
+                throw new Error(`Missing route parameter "${name}" for template "${template}"`);
             }
             return encodeURIComponent(String(value));
         });
@@ -75,7 +75,7 @@ export class AppBarService {
         return template.replace(/:([a-zA-Z0-9_]+)/g, (_match, name: string) => {
             const value = params[name];
             if (value == null) {
-                throw new Error(`Brak parametru trasy "${name}" dla szablonu "${template}"`);
+                throw new Error(`Missing route parameter "${name}" for template "${template}"`);
             }
             return String(value);
         });
@@ -92,7 +92,7 @@ export class AppBarService {
         }
     }
 
-    setToolbar(state: AppBarState): void {
+    setAppBar(state: AppBarState): void {
         this.updatedState.set(state);
     }
 
