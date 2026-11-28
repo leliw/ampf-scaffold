@@ -1,0 +1,9 @@
+<mat-toolbar>
+    @if (state().backUrl; as backUrl) {
+    <a mat-icon-button [routerLink]="backUrl" aria-label="Back to previous page">
+        <mat-icon>arrow_back</mat-icon>
+    </a>
+    }
+    <span>{{ state().title }}</span>
+    <span class="flex-spacer"></span>
+</mat-toolbar>

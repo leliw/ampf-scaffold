@@ -26,6 +26,11 @@
             text-align: left;
             display: flex;
             flex-direction: row;
+            align-items: center;
+
+            span.mat-mdc-list-item-title {
+                display: block;
+            }
 
             @media (max-width: 800px) {
                 height: auto;
