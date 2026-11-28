@@ -74,3 +74,79 @@ cd infra
 ./destroy.sh <env>
 cd ..
 ```
+
+## Core & shared features
+
+### AppBar (frontend)
+
+According to [Material Design 3](https://m3.material.io/components/app-bars/overview) AppBar is located on top of viewport.
+It contains:
+
+- leading button (back) - if backUrl is set
+- headline (tilte) - always
+
+---
+
+Add Component & service.
+
+- [frontend/src/app/core/app-bar.service.ts](frontend/src/app/core/app-bar.service.ts)
+- [frontend/src/app/core/app-bar/app-bar.ts](frontend/src/app/core/app-bar/app-bar.ts)
+- [frontend/src/app/core/app-bar/app-bar.html](frontend/src/app/core/app-bar/app-bar.html)
+
+Modify layout.
+
+#### [frontend/src/app/core/main-layout/main-layout.ts](frontend/src/app/core/main-layout/main-layout.ts)
+
+```diff
+ import { Component } from '@angular/core';
+ import { RouterOutlet } from '@angular/router';
++import { AppBar } from '../app-bar/app-bar';
+ import { NavigationBar } from '../navigation-bar/navigation-bar';
+ 
+
+ @Component({
+   selector: 'app-main-layout',
+   imports: [
++    AppBar,
+     NavigationBar,
+    RouterOutlet,
+   ],
+   templateUrl: './main-layout.html',
+   styleUrl: './main-layout.scss',
+```
+
+#### [frontend/src/app/core/main-layout/main-layout.html](frontend/src/app/core/main-layout/main-layout.html)
+
+```diff
+ <div class="full-screen-container">
++    @if (!outlet.isActivated || outlet.activatedRouteData['showAppBar'] !== false) {
++    <app-app-bar />
++    }
+     <div class="main-content">
+        <router-outlet #outlet="outlet" />
+     </div>
+    @if (!outlet.isActivated || outlet.activatedRouteData['showNavigation'] !== false) {
+     <app-navigation-bar />
+    }
+ </div>
+```
+
+Add **appBar** configuration in `app.routes.ts`. Here you can use uri parameters.
+
+```diff
+    {
+        path: ':recordId/view', title: crudRecordTitle, canActivate: [authGuard],
++        data: { roles: ['user'], showNavigation: false, appBar: {titleTemplate: "CRUD :crudName: :recordId", backUrl: "/:crudName"}},
+        loadComponent: () => import('./shared/dynamic-views/dynamic-view/dynamic-view').then(m => m.DynamicView)
+    },
+```
+
+You can also add dynamic `title` (and `backUrl`) in a component.
+
+```typescript
+  constructor() {
+    effect(() => {
+      this.appBarService.setTitle(this.title());
+    })
+  }
+```
