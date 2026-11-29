@@ -5,7 +5,7 @@ It also handles token generation and validation for secure access to the applica
 
 It also adds Google Cloud Platform (GCP) deployment support and integration tests in GCP.
 
-Changes are relative to [infra](https://github.com/leliw/ampf-scaffold/tree/infra) branch.
+Changes are relative to [infra](https://github.com/leliw/ampf-scaffold/tree/infra) branch [doc](./BRANCH%20-%20Infra.md).
 
 ## Backend
 
