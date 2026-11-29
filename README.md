@@ -12,4 +12,4 @@
     * [crud-doc](https://github.com/leliw/ampf-scaffold/tree/crud-doc) - CRUD with a document file and metadata stored in the database
   * [async-task](https://github.com/leliw/ampf-scaffold/tree/async-task) - running async tasks (in background)
 
-[Current branch description](./BRANCH%20-%20CRUD-base.md.md).
+[Current branch description](./BRANCH%20-%20Users&auth.md).
